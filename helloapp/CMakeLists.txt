@@ -3,7 +3,7 @@ project(helloapp)
 
 find_package(hellolib REQUIRED)
 
-add_executable(hello helloapp.cpp)
+add_executable(hello main.cpp)
 
 target_link_libraries(hello hellolib::hellolib)
 
