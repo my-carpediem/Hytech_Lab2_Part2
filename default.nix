@@ -1,9 +1,9 @@
 { stdenv, cmake, hellolib }:
 
 stdenv.mkDerivation rec {
-  pname = "lab2_part1";
+  pname = "helloapp";
   version = "0.1.0";
-  src = ./.;
+  src = ./helloapp;
   nativeBuildInputs = [ cmake ];
   buildInputs = [ hellolib ];
 }

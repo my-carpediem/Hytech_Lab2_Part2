@@ -4,8 +4,8 @@ project(hellolib)
 add_library(hellolib SHARED src/hellolib.cpp)
 
 target_include_directories(hellolib PUBLIC
-    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
-    "$<INSTALL_INTERFACE:include>"
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
 )
 
 include(GNUInstallDirs)
