@@ -3,8 +3,8 @@ project(helloapp)
 
 find_package(hellolib REQUIRED)
 
-add_executable(helloapp helloapp.cpp)
+add_executable(hello helloapp.cpp)
 
-target_link_libraries(helloapp hellolib::hellolib)
+target_link_libraries(hello hellolib::hellolib)
 
-install(TARGETS helloapp DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
+install(TARGETS hello DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
