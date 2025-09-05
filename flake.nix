@@ -9,8 +9,7 @@
 
   let
     hellolib_overlay = final: prev: rec {
-      hellolib = final.callPackage ./hellolib.nix { };
-      hello_pkg = final.callPackage ./default.nix { inherit hellolib; };
+      hellolib = final.callPackage ./default.nix { };
     };
 
     my_overlays = [ hellolib_overlay ];
@@ -21,6 +20,6 @@
     };
   in {
     overlays.default = nixpkgs.lib.composeManyExtensions my_overlays;
-    packages.aarch64-darwin.default = pkgs.hello_pkg;
+    packages.aarch64-darwin.default = pkgs.hellolib;
   };
 }

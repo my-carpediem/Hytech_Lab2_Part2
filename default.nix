@@ -1,9 +1,8 @@
-{ stdenv, cmake, hellolib }:
+{ stdenv, cmake }:
 
 stdenv.mkDerivation rec {
-  pname = "helloapp";
+  pname = "hellolib";
   version = "0.1.0";
-  src = ./helloapp;
+  src = ./.;
   nativeBuildInputs = [ cmake ];
-  buildInputs = [ hellolib ];
 }
