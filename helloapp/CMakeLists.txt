@@ -5,6 +5,6 @@ find_package(hellolib REQUIRED)
 
 add_executable(hello main.cpp)
 
-target_link_libraries(hello hellolib::hellolib)
+target_link_libraries(hello PUBLIC hellolib::hellolib)
 
 install(TARGETS hello DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)

@@ -15,7 +15,7 @@ install(TARGETS hellolib
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-    INCLUDES DESTINATION include
+    PUBLIC_HEADER DESTINATION include
 )
 
 include(CMakePackageConfigHelpers)
@@ -35,4 +35,10 @@ install(EXPORT hellolibTargets
     FILE hellolibTargets.cmake
     NAMESPACE hellolib::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/hellolib
+)
+
+install(
+    DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+    FILES_MATCHING PATTERN "*.hpp"
 )
