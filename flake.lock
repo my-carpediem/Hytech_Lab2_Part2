@@ -1,5 +1,23 @@
 {
   "nodes": {
+    "hellolib": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1757086270,
+        "narHash": "sha256-Xw7BA5K70pu4pHYrcGQRnKbM4A9qA8WUWXtE9TjfmM4=",
+        "owner": "my-carpediem",
+        "repo": "Hytech_Lab2_Hellolib",
+        "rev": "4c4b87878b8f4e70b6fb51e6fd0f4abcac3d4f15",
+        "type": "github"
+      },
+      "original": {
+        "owner": "my-carpediem",
+        "repo": "Hytech_Lab2_Hellolib",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1756542300,
@@ -16,9 +34,26 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1756911493,
+        "narHash": "sha256-6n/n1GZQ/vi+LhFXMSyoseKdNfc2QQaSBXJdgamrbkE=",
+        "owner": "nixOS",
+        "repo": "nixpkgs",
+        "rev": "c6a788f552b7b7af703b1a29802a7233c0067908",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "hellolib": "hellolib",
+        "nixpkgs": "nixpkgs_2"
       }
     }
   },

@@ -1,44 +1,11 @@
 cmake_minimum_required(VERSION 3.10)
-project(hellolib)
 
-add_library(hellolib SHARED src/hellolib.cpp)
+project(lab2_part3)
 
-target_include_directories(hellolib PUBLIC
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-    $<INSTALL_INTERFACE:include>
-)
+find_package(hellolib REQUIRED)
 
-include(GNUInstallDirs)
+add_executable(helloapp main.cpp)
 
-install(TARGETS hellolib
-    EXPORT hellolibTargets
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-    PUBLIC_HEADER DESTINATION include
-)
+target_link_libraries(helloapp PUBLIC hellolib::hellolib)
 
-include(CMakePackageConfigHelpers)
-
-configure_package_config_file(
-    ${CMAKE_CURRENT_SOURCE_DIR}/hellolibConfig.cmake.in
-    "${CMAKE_CURRENT_BINARY_DIR}/hellolibConfig.cmake"
-    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/hellolib
-)
-
-install(FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/hellolibConfig.cmake"
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/hellolib
-)
-
-install(EXPORT hellolibTargets
-    FILE hellolibTargets.cmake
-    NAMESPACE hellolib::
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/hellolib
-)
-
-install(
-    DIRECTORY include/
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
-    FILES_MATCHING PATTERN "*.hpp"
-)
+install(TARGETS helloapp DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
